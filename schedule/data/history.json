@@ -1,0 +1,8 @@
+{
+  "suite": "region-to-ip",
+  "updated_at": null,
+  "remote_ip": null,
+  "method": "icmp",
+  "runs": [],
+  "latest": null
+}

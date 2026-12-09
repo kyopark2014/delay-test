@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Region → IP Latency Schedule</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">delay-test · scheduled</p>
+      <h1>Local Zone / Region → IP Latency</h1>
+      <p class="lede">
+        Chicago Local Zone와 Virginia Region에서 동일 외부 IP까지의 RTT를
+        매시간 측정한 결과입니다.
+      </p>
+    </div>
+    <div class="meta" id="meta">
+      <div class="meta-row"><span>상태</span><strong id="meta-status">불러오는 중…</strong></div>
+      <div class="meta-row"><span>원격 IP</span><strong id="meta-ip">—</strong></div>
+      <div class="meta-row"><span>방식</span><strong id="meta-method">—</strong></div>
+      <div class="meta-row"><span>업데이트</span><strong id="meta-updated">—</strong></div>
+      <div class="meta-row"><span>샘플 수</span><strong id="meta-count">—</strong></div>
+    </div>
+  </header>
+
+  <section class="cards" aria-label="latest summary">
+    <article class="stat">
+      <p class="stat-label">Chicago LZ (latest avg)</p>
+      <p class="stat-value" id="stat-local">—</p>
+      <p class="stat-sub" id="stat-local-sub">p50 / p95</p>
+    </article>
+    <article class="stat">
+      <p class="stat-label">Virginia Region (latest avg)</p>
+      <p class="stat-value" id="stat-region">—</p>
+      <p class="stat-sub" id="stat-region-sub">p50 / p95</p>
+    </article>
+    <article class="stat accent">
+      <p class="stat-label">Δ local − region</p>
+      <p class="stat-value" id="stat-delta">—</p>
+      <p class="stat-sub" id="stat-delta-sub">음수면 Chicago가 더 빠름</p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>지연 시간 추이</h2>
+      <div class="controls">
+        <label>
+          기간
+          <select id="range">
+            <option value="24">최근 24시간</option>
+            <option value="72">최근 3일</option>
+            <option value="168" selected>최근 7일</option>
+            <option value="720">최근 30일</option>
+            <option value="all">전체</option>
+          </select>
+        </label>
+        <button type="button" id="refresh" class="btn">새로고침</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="latencyChart" height="120"></canvas>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Δ (Chicago − Virginia)</h2>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="deltaChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>최근 측정</h2>
+      <p class="hint">최신순 · 단위 ms</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>시각 (UTC)</th>
+            <th>상태</th>
+            <th>Chicago avg</th>
+            <th>Virginia avg</th>
+            <th>Δ</th>
+            <th>Chicago p95</th>
+            <th>Virginia p95</th>
+            <th>상세</th>
+          </tr>
+        </thead>
+        <tbody id="runs-body">
+          <tr><td colspan="8">데이터 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      EventBridge(1h) → Lambda → SSM probe → DynamoDB · 이 페이지는 S3
+      <code>data/history.json</code>을 CloudFront로 제공합니다.
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,8 @@
 # installer가 생성하는 로컬/인프라 상태
 config.json
+config_local_to_region.json
+config_region_to_ip.json
+config_region_to_ip_schedule.json
 
 # Python
 __pycache__/

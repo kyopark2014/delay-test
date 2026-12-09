@@ -1,0 +1,139 @@
+{
+  "mode": "region-to-ip",
+  "measured_at": "2026-12-01T06:40:46.580618+00:00",
+  "remote_ip": "50.149.100.145",
+  "count": 5,
+  "interval": 0.5,
+  "tool": "python-tcp-ssm",
+  "paths": [
+    {
+      "id": "local-to-ip",
+      "source": {
+        "id": "chicago",
+        "label": "Local Zone (Chicago)",
+        "kind": "local-zone",
+        "az": "us-east-1-chi-2a",
+        "instance_id": "i-06eea01f37b2ee8d0",
+        "private_ip": "172.31.110.68",
+        "public_ip": "16.56.136.87"
+      },
+      "host": "50.149.100.145",
+      "results": [
+        {
+          "host": "50.149.100.145",
+          "port": 22,
+          "tool": "python-tcp-ssm",
+          "samples_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "sent": 5,
+            "received": 0,
+            "loss_pct": 100.0,
+            "min_ms": null,
+            "avg_ms": null,
+            "max_ms": null,
+            "stdev_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "approx_one_way_ms": null
+          }
+        },
+        {
+          "host": "50.149.100.145",
+          "port": 80,
+          "tool": "python-tcp-ssm",
+          "samples_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "sent": 5,
+            "received": 0,
+            "loss_pct": 100.0,
+            "min_ms": null,
+            "avg_ms": null,
+            "max_ms": null,
+            "stdev_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "approx_one_way_ms": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-to-ip",
+      "source": {
+        "id": "virginia",
+        "label": "Region (Virginia, us-east-1)",
+        "kind": "region",
+        "az": "us-east-1a",
+        "instance_id": "i-06226b781dbdf0b5c",
+        "private_ip": "172.31.87.138",
+        "public_ip": "98.94.86.233"
+      },
+      "host": "50.149.100.145",
+      "results": [
+        {
+          "host": "50.149.100.145",
+          "port": 22,
+          "tool": "python-tcp-ssm",
+          "samples_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "sent": 5,
+            "received": 0,
+            "loss_pct": 100.0,
+            "min_ms": null,
+            "avg_ms": null,
+            "max_ms": null,
+            "stdev_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "approx_one_way_ms": null
+          }
+        },
+        {
+          "host": "50.149.100.145",
+          "port": 80,
+          "tool": "python-tcp-ssm",
+          "samples_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "sent": 5,
+            "received": 0,
+            "loss_pct": 100.0,
+            "min_ms": null,
+            "avg_ms": null,
+            "max_ms": null,
+            "stdev_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "approx_one_way_ms": null
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "port": null
+  }
+}

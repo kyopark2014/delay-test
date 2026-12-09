@@ -142,6 +142,45 @@ python uninstaller.py --yes                 # 전부
 python uninstaller.py --target chicago -y   # Chicago만
 ```
 
+## Local Zone / Region → 외부 IP (스케줄)
+
+Chicago LZ와 Virginia Region에서 **동일 외부 IP**까지 지연을 **매시간** 자동 측정합니다.  
+EventBridge → Lambda → SSM → DynamoDB, 결과는 CloudFront+S3 대시보드에서 그래프로 봅니다.
+
+| 파일 | 역할 |
+|---|---|
+| `installer_region_to_ip.py` | probe용 Chicago + Virginia EC2 (SSM) |
+| `delaytest_region_to_ip.py` | 수동 1회 측정 |
+| `installer_region_to_ip_schedule.py` | EventBridge/Lambda/DynamoDB/S3/CloudFront |
+| `schedule/` | Lambda 코드 + 정적 HTML 대시보드 |
+
+```bash
+# 1) EC2 준비
+python installer_region_to_ip.py --ip 50.149.100.145
+
+# 2) 매시간 스케줄 + 대시보드
+python installer_region_to_ip_schedule.py
+python installer_region_to_ip_schedule.py --run-now   # 즉시 1회
+
+# 대시보드 URL은 config_region_to_ip_schedule.json 의 dashboard_url
+# 스케줄만 삭제(EC2 유지)
+python installer_region_to_ip_schedule.py --destroy --yes
+```
+
+```mermaid
+flowchart LR
+  EB["EventBridge<br/>rate 1 hour"] --> L["Lambda"]
+  L -->|"SSM parallel"| CHI["Chicago LZ EC2"]
+  L -->|"SSM parallel"| VA["Virginia EC2"]
+  CHI -->|"ICMP/TCP"| IP["remote IP"]
+  VA -->|"ICMP/TCP"| IP
+  L --> DDB["DynamoDB"]
+  L --> S3["S3 history.json"]
+  CF["CloudFront"] --> S3
+```
+
+상세: [`schedule/README.md`](schedule/README.md)
+
 ## Local Zone ↔ Region 지연 측정
 
 서울 PC가 아니라 **Chicago Local Zone EC2 → Virginia Region EC2** (동일 VPC private) 구간을 측정합니다.  

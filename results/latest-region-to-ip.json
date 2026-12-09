@@ -1,0 +1,150 @@
+{
+  "mode": "region-to-ip",
+  "measured_at": "2026-12-01T07:02:59.769291+00:00",
+  "remote_ip": "50.149.100.145",
+  "method": "icmp",
+  "count": 30,
+  "interval": 1.0,
+  "tool": "ping-ssm",
+  "paths": [
+    {
+      "id": "local-to-ip",
+      "source": {
+        "id": "chicago",
+        "label": "Local Zone (Chicago)",
+        "kind": "local-zone",
+        "az": "us-east-1-chi-2a",
+        "instance_id": "i-06eea01f37b2ee8d0",
+        "private_ip": "172.31.110.68",
+        "public_ip": "16.56.136.87"
+      },
+      "host": "50.149.100.145",
+      "results": [
+        {
+          "host": "50.149.100.145",
+          "port": 0,
+          "proto": "icmp",
+          "tool": "ping-ssm",
+          "samples_ms": [
+            3.3,
+            3.3,
+            3.3,
+            3.27,
+            3.28,
+            3.45,
+            3.27,
+            3.28,
+            3.27,
+            3.28,
+            3.28,
+            3.28,
+            3.31,
+            3.32,
+            3.31,
+            3.33,
+            3.3,
+            3.33,
+            3.31,
+            3.32,
+            3.3,
+            3.36,
+            3.29,
+            3.3,
+            3.28,
+            3.31,
+            3.29,
+            3.31,
+            3.31,
+            3.34
+          ],
+          "stats": {
+            "sent": 30,
+            "received": 30,
+            "loss_pct": 0.0,
+            "min_ms": 3.27,
+            "avg_ms": 3.306,
+            "max_ms": 3.45,
+            "stdev_ms": 0.035,
+            "p50_ms": 3.3,
+            "p95_ms": 3.36,
+            "approx_one_way_ms": 1.653
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-to-ip",
+      "source": {
+        "id": "virginia",
+        "label": "Region (Virginia, us-east-1)",
+        "kind": "region",
+        "az": "us-east-1a",
+        "instance_id": "i-06226b781dbdf0b5c",
+        "private_ip": "172.31.87.138",
+        "public_ip": "98.94.86.233"
+      },
+      "host": "50.149.100.145",
+      "results": [
+        {
+          "host": "50.149.100.145",
+          "port": 0,
+          "proto": "icmp",
+          "tool": "ping-ssm",
+          "samples_ms": [
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.3,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.3,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.2,
+            19.3,
+            19.2,
+            19.2,
+            19.2,
+            19.2
+          ],
+          "stats": {
+            "sent": 30,
+            "received": 30,
+            "loss_pct": 0.0,
+            "min_ms": 19.2,
+            "avg_ms": 19.21,
+            "max_ms": 19.3,
+            "stdev_ms": 0.031,
+            "p50_ms": 19.2,
+            "p95_ms": 19.3,
+            "approx_one_way_ms": 9.605
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "proto": "icmp",
+    "port": 0,
+    "avg_ms": {
+      "local-to-ip": 3.306,
+      "region-to-ip": 19.21
+    },
+    "local_minus_region_ms": -15.904
+  }
+}

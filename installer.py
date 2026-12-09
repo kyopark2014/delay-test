@@ -62,6 +62,11 @@ TARGETS: dict[str, dict[str, Any]] = {
 
 USER_DATA = """#!/bin/bash
 set -eux
+# SSM Agent (표준 AL2023에는 기본 포함, minimal 대비 보강)
+if ! systemctl is-active --quiet amazon-ssm-agent 2>/dev/null; then
+  dnf install -y amazon-ssm-agent || yum install -y amazon-ssm-agent || true
+  systemctl enable --now amazon-ssm-agent || true
+fi
 mkdir -p /var/www/delay-test
 echo "delay-test ok" > /var/www/delay-test/index.html
 nohup python3 -m http.server 80 --bind 0.0.0.0 --directory /var/www/delay-test \
@@ -149,18 +154,30 @@ def get_my_public_ip() -> str:
 
 
 def resolve_ami(ec2) -> str:
+    """표준 AL2023 AMI 선택.
+
+    `al2023-ami-*` 와일드카드는 minimal까지 잡혀 SSM Agent가 없을 수 있으므로
+    `al2023-ami-2023.*`(non-minimal)만 사용합니다.
+    """
     result = ec2.describe_images(
         Owners=["amazon"],
         Filters=[
-            {"Name": "name", "Values": ["al2023-ami-*-kernel-*-x86_64"]},
+            # minimal 제외: al2023-ami-minimal-... 는 SSM Agent 미포함
+            {"Name": "name", "Values": ["al2023-ami-2023.*-kernel-*-x86_64"]},
             {"Name": "architecture", "Values": ["x86_64"]},
             {"Name": "state", "Values": ["available"]},
             {"Name": "virtualization-type", "Values": ["hvm"]},
         ],
     )
-    images = sorted(result["Images"], key=lambda i: i.get("CreationDate", ""), reverse=True)
+    images = [
+        img
+        for img in result["Images"]
+        if "minimal" not in (img.get("Name") or "").lower()
+    ]
+    images = sorted(images, key=lambda i: i.get("CreationDate", ""), reverse=True)
     if not images:
-        raise RuntimeError("Amazon Linux 2023 AMI를 찾지 못했습니다.")
+        raise RuntimeError("Amazon Linux 2023 (non-minimal) AMI를 찾지 못했습니다.")
+    log(f"AMI 후보: {images[0].get('Name')}")
     return images[0]["ImageId"]
 
 
